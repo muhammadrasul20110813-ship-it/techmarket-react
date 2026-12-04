@@ -52,5 +52,41 @@
     "rasm": "🖱️",
     "tavsif": "Ergonomik shakl, jim bosiladigan tugmalar va Bluetooth.",
     "mashhur": false
+  },
+  {
+    "id": "zenphone-9",
+    "nomi": "ZenPhone 9",
+    "toifa": "Smartfonlar",
+    "narx": 3750000,
+    "rasm": "📲",
+    "tavsif": "50 MP kamera, 5000 mAh batareya va 128 GB xotira.",
+    "mashhur": false
+  },
+  {
+    "id": "viewbook-16",
+    "nomi": "ViewBook 16",
+    "toifa": "Noutbuklar",
+    "narx": 12800000,
+    "rasm": "🖥️",
+    "tavsif": "16 dyuymli 4K ekran va kuchli grafik protsessor.",
+    "mashhur": false
+  },
+  {
+    "id": "nova-buds-air",
+    "nomi": "Nova Buds Air",
+    "toifa": "Quloqchinlar",
+    "narx": 650000,
+    "rasm": "🎙️",
+    "tavsif": "Kichik quti, 6 soat tinglash va tezkor ulanish.",
+    "mashhur": false
+  },
+  {
+    "id": "fitband-5",
+    "nomi": "FitBand 5",
+    "toifa": "Aqlli soatlar",
+    "narx": 790000,
+    "rasm": "⌚",
+    "tavsif": "Qadam, uyqu va mashg‘ulotlarni kuzatadigan yengil bilakuzuk.",
+    "mashhur": false
   }
 ]

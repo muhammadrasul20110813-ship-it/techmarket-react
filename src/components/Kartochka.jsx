@@ -3,7 +3,7 @@ function narxniFormatlash(summa) {
 }
 
 /* Bitta mahsulotni props orqali oladi va kartochkani ko'rsatadi */
-export default function Kartochka({ mahsulot }) {
+export default function Kartochka({ mahsulot, onQosh, savatdaSoni = 0 }) {
   const rasmRasmMi = mahsulot.rasm && mahsulot.rasm.includes("/");
 
   return (
@@ -23,7 +23,13 @@ export default function Kartochka({ mahsulot }) {
 
       <div>
         <p className="product-price">{narxniFormatlash(mahsulot.narx)} so‘m</p>
-        <button type="button" className="product-btn">Savatga</button>
+        <button
+          type="button"
+          className={savatdaSoni > 0 ? "product-btn qoshildi" : "product-btn"}
+          onClick={onQosh}
+        >
+          {savatdaSoni > 0 ? `✓ Savatda (${savatdaSoni})` : "Savatga"}
+        </button>
       </div>
     </article>
   );

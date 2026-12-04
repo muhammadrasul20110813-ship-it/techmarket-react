@@ -1,6 +1,6 @@
 # TechMarket — React onlayn do‘koni
 
-31-mavzu amaliy mashg‘uloti: 30-mavzuda yaratilgan `online-dokon` sayti **Vite + React** ga ko‘chirilgan.
+31–32-mavzu amaliy mashg‘uloti: 30-mavzuda yaratilgan `online-dokon` sayti **Vite + React** ga ko‘chirilgan. Savat, qidiruv va toifa filtri React state yordamida ishlaydi.
 
 ## Texnologiyalar
 
@@ -15,10 +15,20 @@
 | `Header` | Sayt sarlavhasi va navigatsiya |
 | `Banner` | `sarlavha` va `matn` propslari bilan bosh banner |
 | `Toifalar` | `toifalar` propsi asosida kategoriya tugmalari |
-| `Kartochka` | `mahsulot` propsi bilan bitta mahsulot kartasi |
+| `Filtr` | `qidiruv` va `toifa` state’lari bilan qidiruv maydoni hamda filtr tugmalari |
+| `Kartochka` | `mahsulot` propsi, `onQosh` funksiyasi va savatdagi soni |
 | `Footer` | Sayt pastki qismi |
 
 Mahsulotlar `src/mahsulotlar.json` faylidan olinadi va `App` komponentida `Kartochka` ga props orqali uzatiladi.
+
+## Imkoniyatlar
+
+- **Savat:** “Savatga” bosilganda mahsulot id’si state’ga qo‘shiladi, `Header` dagi son avtomatik yangilanadi.
+- **Saqlash:** savat `localStorage` da saqlanadi — sahifa yangilansa ham yo‘qolmaydi.
+- **Qidiruv:** mahsulot nomi bo‘yicha, katta-kichik harf farqisiz filtrlaydi.
+- **Toifa filtri:** “Hammasi” va mahsulot toifalari bo‘yicha tugmalar; tanlangani binafsha rangda.
+- **Birgalikda:** qidiruv va toifa bir vaqtda ishlaydi; natija bo‘lmasa “Hech narsa topilmadi” xabari chiqadi.
+- **Savat belgisi:** savatga qo‘shilgan kartochkada “✓ Savatda (N)” ko‘rinadi.
 
 ## Ishga tushirish
 
@@ -54,6 +64,7 @@ Natija `dist/` papkasida hosil bo‘ladi.
         ├── Header.jsx
         ├── Banner.jsx
         ├── Toifalar.jsx
+        ├── Filtr.jsx
         ├── Kartochka.jsx
         └── Footer.jsx
 ```
