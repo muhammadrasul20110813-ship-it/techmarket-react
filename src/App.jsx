@@ -9,7 +9,7 @@ import AdminSahifa from "./components/AdminSahifa";
 import Footer from "./components/Footer";
 import boshlangichMahsulotlar from "./mahsulotlar.json";
 
-const SAVAT_KALITI = "savat";
+const SAVAT_KALITI = "techmarket-savat";
 const MAHSULOT_KALITI = "techmarket-mahsulotlar";
 
 function savatniYuklash() {
