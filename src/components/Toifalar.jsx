@@ -1,17 +1,18 @@
-export default function Toifalar({ toifalar, onTanlash }) {
+import { Link } from "react-router";
+
+export default function Toifalar({ toifalar }) {
   return (
     <section className="section">
       <h2 className="section-title">Toifalar</h2>
       <div className="category-strip">
         {toifalar.map((toifa) => (
-          <button
+          <Link
             key={toifa}
-            type="button"
             className="category-pill"
-            onClick={() => onTanlash && onTanlash(toifa)}
+            to={`/katalog?toifa=${encodeURIComponent(toifa)}`}
           >
             {toifa}
-          </button>
+          </Link>
         ))}
       </div>
     </section>

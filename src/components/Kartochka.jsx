@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { narxFormat, yakuniyNarx } from "../utils";
 
 /* Bitta mahsulotni props orqali oladi va kartochkani ko'rsatadi */
@@ -18,7 +19,7 @@ export default function Kartochka({ mahsulot, onQosh, savatdaSoni = 0 }) {
 
   return (
     <article className={sinf} style={uslub}>
-      <div>
+      <Link className="product-card-link" to={`/mahsulot/${mahsulot.id}`}>
         <div className="product-thumb">
           <div className="product-belgilar">
             {mahsulot.yangi && <span className="belgi belgi-yangi">Yangi</span>}
@@ -41,10 +42,8 @@ export default function Kartochka({ mahsulot, onQosh, savatdaSoni = 0 }) {
         {mahsulot.izoh && <p className="izoh-yozuv">{mahsulot.izoh}</p>}
         <p className="product-desc">{mahsulot.tavsif}</p>
 
-        {mahsulot.kafolat && (
-          <p className="qoshimcha-yozuv">Kafolat: {mahsulot.kafolat}</p>
-        )}
-      </div>
+        {mahsulot.kafolat && <p className="qoshimcha-yozuv">Kafolat: {mahsulot.kafolat}</p>}
+      </Link>
 
       <div>
         <p className="product-price">

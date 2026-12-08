@@ -40,13 +40,10 @@ export default function AdminSahifa({
   onOchirMahsulot,
   onTiklash,
 }) {
-  const [kirgan, setKirgan] = useState(
-    () => localStorage.getItem(SESSION_KALITI) === "1"
-  );
+  const [kirgan, setKirgan] = useState(() => localStorage.getItem(SESSION_KALITI) === "1");
   const [login, setLogin] = useState("");
   const [parol, setParol] = useState("");
   const [xato, setXato] = useState("");
-
   const [forma, setForma] = useState(BOSH_FORMA);
   const [formaXato, setFormaXato] = useState("");
   const [xabar, setXabar] = useState("");
@@ -86,10 +83,7 @@ export default function AdminSahifa({
     }
 
     const id =
-      forma.nomi
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "") +
+      forma.nomi.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") +
       "-" +
       Date.now().toString(36);
 
@@ -116,9 +110,7 @@ export default function AdminSahifa({
   }
 
   function eksport() {
-    const blob = new Blob([JSON.stringify(mahsulotlar, null, 2)], {
-      type: "application/json",
-    });
+    const blob = new Blob([JSON.stringify(mahsulotlar, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const havola = document.createElement("a");
     havola.href = url;
@@ -134,34 +126,16 @@ export default function AdminSahifa({
           <h2 className="section-title">Admin kirish</h2>
           <p className="admin-eslatma">
             Demo admin: login <b>{ADMIN_LOGIN}</b>, parol <b>{ADMIN_PAROL}</b>.
-            Bu himoya faqat namoyish uchun — haqiqiy do‘kon uchun backend kerak.
           </p>
 
           <form className="admin-forma" onSubmit={kirish}>
             <label htmlFor="admin-login">Login</label>
-            <input
-              id="admin-login"
-              type="text"
-              value={login}
-              onChange={(e) => setLogin(e.target.value)}
-              autoComplete="username"
-            />
-
+            <input id="admin-login" type="text" value={login} onChange={(e) => setLogin(e.target.value)} autoComplete="username" />
             <label htmlFor="admin-parol">Parol</label>
-            <input
-              id="admin-parol"
-              type="password"
-              value={parol}
-              onChange={(e) => setParol(e.target.value)}
-              autoComplete="current-password"
-            />
-
+            <input id="admin-parol" type="password" value={parol} onChange={(e) => setParol(e.target.value)} autoComplete="current-password" />
             <p className="admin-xato">{xato}</p>
-
             <div className="admin-harakatlar">
-              <button type="submit" className="admin-tugma">
-                Kirish
-              </button>
+              <button type="submit" className="admin-tugma">Kirish</button>
             </div>
           </form>
         </div>
@@ -174,72 +148,33 @@ export default function AdminSahifa({
       <div className="admin-karta">
         <div className="admin-sarlavha-qator">
           <h2 className="section-title">Admin panel</h2>
-          <button type="button" className="admin-tugma ikkinchi" onClick={chiqish}>
-            Chiqish
-          </button>
+          <button type="button" className="admin-tugma ikkinchi" onClick={chiqish}>Chiqish</button>
         </div>
-
-        <p className="admin-eslatma">
-          Mahsulotlar brauzer xotirasida saqlanadi. JSON eksport qilib, katalog
-          ma’lumotlarini zaxiralash mumkin.
-        </p>
 
         <form className="admin-forma" onSubmit={qoshish}>
           {MATN_MAYDONLARI.map(([yorliq, kalit, tur, misol]) => (
             <div className="admin-maydon" key={kalit}>
               <label htmlFor={`admin-${kalit}`}>{yorliq}</label>
-              <input
-                id={`admin-${kalit}`}
-                type={tur}
-                value={forma[kalit]}
-                placeholder={misol}
-                onChange={(e) => ozgartir(kalit, e.target.value)}
-                min={tur === "number" ? "0" : undefined}
-              />
+              <input id={`admin-${kalit}`} type={tur} value={forma[kalit]} placeholder={misol} onChange={(e) => ozgartir(kalit, e.target.value)} min={tur === "number" ? "0" : undefined} />
             </div>
           ))}
 
           <div className="admin-maydon">
             <label htmlFor="admin-rang">Rang</label>
-            <input
-              id="admin-rang"
-              type="color"
-              value={forma.rang}
-              onChange={(e) => ozgartir("rang", e.target.value)}
-            />
+            <input id="admin-rang" type="color" value={forma.rang} onChange={(e) => ozgartir("rang", e.target.value)} />
           </div>
 
           <div className="belgi-qatori">
-            <label>
-              <input
-                type="checkbox"
-                checked={forma.yangi}
-                onChange={(e) => ozgartir("yangi", e.target.checked)}
-              />
-              Yangi mahsulot
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                checked={forma.mashhur}
-                onChange={(e) => ozgartir("mashhur", e.target.checked)}
-              />
-              Mashhur (bosh sahifada)
-            </label>
+            <label><input type="checkbox" checked={forma.yangi} onChange={(e) => ozgartir("yangi", e.target.checked)} /> Yangi mahsulot</label>
+            <label><input type="checkbox" checked={forma.mashhur} onChange={(e) => ozgartir("mashhur", e.target.checked)} /> Mashhur (bosh sahifada)</label>
           </div>
 
           <p className="admin-xato">{formaXato}</p>
 
           <div className="admin-harakatlar">
-            <button type="submit" className="admin-tugma">
-              Mahsulot qo‘shish
-            </button>
-            <button type="button" className="admin-tugma ikkinchi" onClick={eksport}>
-              JSON eksport
-            </button>
-            <button type="button" className="admin-tugma ikkinchi" onClick={onTiklash}>
-              Boshlang‘ich holatga qaytarish
-            </button>
+            <button type="submit" className="admin-tugma">Mahsulot qo‘shish</button>
+            <button type="button" className="admin-tugma ikkinchi" onClick={eksport}>JSON eksport</button>
+            <button type="button" className="admin-tugma ikkinchi" onClick={onTiklash}>Boshlang‘ich holatga qaytarish</button>
           </div>
         </form>
 
@@ -248,26 +183,15 @@ export default function AdminSahifa({
 
       <div className="admin-karta admin-royxat-karta">
         <h3 className="admin-royxat-sarlavha">Mahsulotlar ({mahsulotlar.length})</h3>
-
         <div className="admin-royxat">
           {mahsulotlar.map((m) => (
             <div className="admin-satr" key={m.id}>
               <span className="admin-satr-emoji">{m.rasm}</span>
               <span className="admin-satr-nomi">
                 {m.nomi}
-                <small>
-                  {m.toifa} • {narxFormat(yakuniyNarx(m))} so‘m
-                  {m.omborda !== undefined ? ` • ${m.omborda} dona` : ""}
-                </small>
+                <small>{m.toifa} • {narxFormat(yakuniyNarx(m))} so‘m</small>
               </span>
-              <button
-                type="button"
-                className="savat-ochirish"
-                onClick={() => onOchirMahsulot(m.id)}
-                title="Mahsulotni o‘chirish"
-              >
-                ✕
-              </button>
+              <button type="button" className="savat-ochirish" onClick={() => onOchirMahsulot(m.id)} title="Mahsulotni o‘chirish">✕</button>
             </div>
           ))}
         </div>

@@ -1,12 +1,14 @@
-export default function Banner({ sarlavha, matn, onXarid }) {
+import { Link } from "react-router";
+
+export default function Banner({ sarlavha, matn }) {
   return (
     <section className="hero-banner">
       <div className="hero-content">
         <h1 className="hero-title">{sarlavha}</h1>
         <p className="hero-subtitle">{matn}</p>
-        <button type="button" className="hero-btn" onClick={onXarid}>
+        <Link to="/katalog" className="hero-btn">
           Xarid qilish
-        </button>
+        </Link>
       </div>
     </section>
   );
