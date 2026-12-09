@@ -1,15 +1,13 @@
-import { Link } from "react-router";
+import Tugma from "../components/Tugma";
 
 export default function Topilmadi() {
   return (
-    <section className="section">
-      <div className="savat-bosh topilmadi-sahifa">
-        <p className="topilmadi-kod">404</p>
-        <h2 className="section-title">Sahifa topilmadi</h2>
-        <p>Siz qidirgan sahifa mavjud emas yoki ko‘chirilgan.</p>
-        <Link to="/" className="admin-tugma">
-          Bosh sahifaga qaytish
-        </Link>
+    <section className="my-8">
+      <div className="rounded-karta border border-dashed border-chegara bg-yuza p-10 text-center text-xira">
+        <p className="mb-2 text-6xl font-extrabold leading-none text-brend">404</p>
+        <h1 className="mb-2 text-2xl font-bold text-matn">Sahifa topilmadi</h1>
+        <p className="mb-4">Siz qidirgan sahifa mavjud emas yoki ko‘chirilgan.</p>
+        <Tugma to="/">Bosh sahifaga qaytish</Tugma>
       </div>
     </section>
   );

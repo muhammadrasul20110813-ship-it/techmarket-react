@@ -6,7 +6,10 @@ import Kartochka from "../components/Kartochka";
 export default function Katalog({ mahsulotlar, savat, onQosh }) {
   const [qidiruv, setQidiruv] = useState("");
   const [searchParams, setSearchParams] = useSearchParams();
-  const toifalar = useMemo(() => ["Hammasi", ...new Set(mahsulotlar.map((m) => m.toifa))], [mahsulotlar]);
+  const toifalar = useMemo(
+    () => ["Hammasi", ...new Set(mahsulotlar.map((m) => m.toifa))],
+    [mahsulotlar]
+  );
   const urlToifa = searchParams.get("toifa") || "Hammasi";
   const toifa = toifalar.includes(urlToifa) ? urlToifa : "Hammasi";
 
@@ -25,8 +28,8 @@ export default function Katalog({ mahsulotlar, savat, onQosh }) {
   }
 
   return (
-    <section className="section" id="katalog">
-      <h2 className="section-title">Katalog</h2>
+    <section className="my-8" id="katalog">
+      <h2 className="mb-4 text-2xl font-bold">Katalog</h2>
 
       <Filtr
         qidiruv={qidiruv}
@@ -37,10 +40,12 @@ export default function Katalog({ mahsulotlar, savat, onQosh }) {
       />
 
       {korinadigan.length === 0 && (
-        <p className="topilmadi">Afsus, hech narsa topilmadi. Boshqacha yozib ko‘ring.</p>
+        <p className="mb-5 rounded-karta border border-dashed border-chegara bg-yuza p-8 text-center font-semibold text-xira">
+          Afsus, hech narsa topilmadi. Boshqacha yozib ko‘ring.
+        </p>
       )}
 
-      <div className="products-grid">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {korinadigan.map((m) => (
           <Kartochka
             key={m.id}

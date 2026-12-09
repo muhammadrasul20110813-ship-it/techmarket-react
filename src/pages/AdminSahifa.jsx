@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Tugma from "../components/Tugma";
 import { narxFormat, yakuniyNarx } from "../utils";
 
 const ADMIN_LOGIN = "muhammadrasul20110813";
@@ -34,13 +35,19 @@ const MATN_MAYDONLARI = [
   ["Omborda (dona)", "omborda", "number", "10"],
 ];
 
+const MAYDON_SINF =
+  "min-h-11 w-full rounded-tugma border border-chegara bg-fon px-3 py-2.5 text-sm text-matn outline-none transition focus:border-brend focus:ring-2 focus:ring-brend/30";
+const YORLIQ_SINF = "text-sm font-semibold text-xira";
+
 export default function AdminSahifa({
   mahsulotlar,
   onQoshMahsulot,
   onOchirMahsulot,
   onTiklash,
 }) {
-  const [kirgan, setKirgan] = useState(() => localStorage.getItem(SESSION_KALITI) === "1");
+  const [kirgan, setKirgan] = useState(
+    () => localStorage.getItem(SESSION_KALITI) === "1"
+  );
   const [login, setLogin] = useState("");
   const [parol, setParol] = useState("");
   const [xato, setXato] = useState("");
@@ -83,7 +90,10 @@ export default function AdminSahifa({
     }
 
     const id =
-      forma.nomi.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") +
+      forma.nomi
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") +
       "-" +
       Date.now().toString(36);
 
@@ -110,7 +120,9 @@ export default function AdminSahifa({
   }
 
   function eksport() {
-    const blob = new Blob([JSON.stringify(mahsulotlar, null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify(mahsulotlar, null, 2)], {
+      type: "application/json",
+    });
     const url = URL.createObjectURL(blob);
     const havola = document.createElement("a");
     havola.href = url;
@@ -121,21 +133,39 @@ export default function AdminSahifa({
 
   if (!kirgan) {
     return (
-      <section className="section">
-        <div className="admin-karta admin-kirish">
-          <h2 className="section-title">Admin kirish</h2>
-          <p className="admin-eslatma">
+      <section className="my-8">
+        <div className="max-w-xl rounded-blok border border-chegara bg-yuza p-5 shadow-yumshoq sm:p-6">
+          <h1 className="mb-2 text-2xl font-bold">Admin kirish</h1>
+          <p className="mb-4 text-sm text-xira">
             Demo admin: login <b>{ADMIN_LOGIN}</b>, parol <b>{ADMIN_PAROL}</b>.
           </p>
 
-          <form className="admin-forma" onSubmit={kirish}>
-            <label htmlFor="admin-login">Login</label>
-            <input id="admin-login" type="text" value={login} onChange={(e) => setLogin(e.target.value)} autoComplete="username" />
-            <label htmlFor="admin-parol">Parol</label>
-            <input id="admin-parol" type="password" value={parol} onChange={(e) => setParol(e.target.value)} autoComplete="current-password" />
-            <p className="admin-xato">{xato}</p>
-            <div className="admin-harakatlar">
-              <button type="submit" className="admin-tugma">Kirish</button>
+          <form className="grid gap-3" onSubmit={kirish}>
+            <label htmlFor="admin-login" className={YORLIQ_SINF}>
+              Login
+            </label>
+            <input
+              id="admin-login"
+              type="text"
+              value={login}
+              onChange={(e) => setLogin(e.target.value)}
+              autoComplete="username"
+              className={MAYDON_SINF}
+            />
+            <label htmlFor="admin-parol" className={YORLIQ_SINF}>
+              Parol
+            </label>
+            <input
+              id="admin-parol"
+              type="password"
+              value={parol}
+              onChange={(e) => setParol(e.target.value)}
+              autoComplete="current-password"
+              className={MAYDON_SINF}
+            />
+            <p className="min-h-[1.2em] text-sm font-semibold text-xato">{xato}</p>
+            <div className="flex flex-wrap gap-2">
+              <Tugma type="submit">Kirish</Tugma>
             </div>
           </form>
         </div>
@@ -144,54 +174,113 @@ export default function AdminSahifa({
   }
 
   return (
-    <section className="section">
-      <div className="admin-karta">
-        <div className="admin-sarlavha-qator">
-          <h2 className="section-title">Admin panel</h2>
-          <button type="button" className="admin-tugma ikkinchi" onClick={chiqish}>Chiqish</button>
+    <section className="my-8">
+      <div className="rounded-blok border border-chegara bg-yuza p-5 shadow-yumshoq sm:p-6">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <h1 className="text-2xl font-bold">Admin panel</h1>
+          <Tugma tur="ikkinchi" onClick={chiqish}>
+            Chiqish
+          </Tugma>
         </div>
 
-        <form className="admin-forma" onSubmit={qoshish}>
+        <form className="grid gap-3 sm:grid-cols-2" onSubmit={qoshish}>
           {MATN_MAYDONLARI.map(([yorliq, kalit, tur, misol]) => (
-            <div className="admin-maydon" key={kalit}>
-              <label htmlFor={`admin-${kalit}`}>{yorliq}</label>
-              <input id={`admin-${kalit}`} type={tur} value={forma[kalit]} placeholder={misol} onChange={(e) => ozgartir(kalit, e.target.value)} min={tur === "number" ? "0" : undefined} />
+            <div className="contents" key={kalit}>
+              <label htmlFor={`admin-${kalit}`} className={YORLIQ_SINF}>
+                {yorliq}
+              </label>
+              <input
+                id={`admin-${kalit}`}
+                type={tur}
+                value={forma[kalit]}
+                placeholder={misol}
+                onChange={(e) => ozgartir(kalit, e.target.value)}
+                min={tur === "number" ? "0" : undefined}
+                className={MAYDON_SINF}
+              />
             </div>
           ))}
 
-          <div className="admin-maydon">
-            <label htmlFor="admin-rang">Rang</label>
-            <input id="admin-rang" type="color" value={forma.rang} onChange={(e) => ozgartir("rang", e.target.value)} />
+          <label htmlFor="admin-rang" className={YORLIQ_SINF}>
+            Rang
+          </label>
+          <input
+            id="admin-rang"
+            type="color"
+            value={forma.rang}
+            onChange={(e) => ozgartir("rang", e.target.value)}
+            className="h-11 w-full cursor-pointer rounded-tugma border border-chegara bg-fon p-1"
+          />
+
+          <div className="flex flex-wrap items-center gap-4 text-sm sm:col-span-2">
+            <label className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={forma.yangi}
+                onChange={(e) => ozgartir("yangi", e.target.checked)}
+                className="h-4 w-4 accent-brend"
+              />
+              Yangi mahsulot
+            </label>
+            <label className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={forma.mashhur}
+                onChange={(e) => ozgartir("mashhur", e.target.checked)}
+                className="h-4 w-4 accent-brend"
+              />
+              Mashhur (bosh sahifada)
+            </label>
           </div>
 
-          <div className="belgi-qatori">
-            <label><input type="checkbox" checked={forma.yangi} onChange={(e) => ozgartir("yangi", e.target.checked)} /> Yangi mahsulot</label>
-            <label><input type="checkbox" checked={forma.mashhur} onChange={(e) => ozgartir("mashhur", e.target.checked)} /> Mashhur (bosh sahifada)</label>
-          </div>
+          <p className="min-h-[1.2em] text-sm font-semibold text-xato sm:col-span-2">
+            {formaXato}
+          </p>
 
-          <p className="admin-xato">{formaXato}</p>
-
-          <div className="admin-harakatlar">
-            <button type="submit" className="admin-tugma">Mahsulot qo‘shish</button>
-            <button type="button" className="admin-tugma ikkinchi" onClick={eksport}>JSON eksport</button>
-            <button type="button" className="admin-tugma ikkinchi" onClick={onTiklash}>Boshlang‘ich holatga qaytarish</button>
+          <div className="flex flex-wrap gap-2 sm:col-span-2">
+            <Tugma type="submit">Mahsulot qo‘shish</Tugma>
+            <Tugma tur="ikkinchi" onClick={eksport}>
+              JSON eksport
+            </Tugma>
+            <Tugma tur="ikkinchi" onClick={onTiklash}>
+              Boshlang‘ich holatga qaytarish
+            </Tugma>
           </div>
         </form>
 
-        {xabar && <p className="admin-muvaffaqiyat">{xabar}</p>}
+        {xabar && (
+          <p className="mt-3 rounded-tugma bg-muvaffaqiyat/10 px-3.5 py-2.5 font-semibold text-green-700">
+            {xabar}
+          </p>
+        )}
       </div>
 
-      <div className="admin-karta admin-royxat-karta">
-        <h3 className="admin-royxat-sarlavha">Mahsulotlar ({mahsulotlar.length})</h3>
-        <div className="admin-royxat">
+      <div className="mt-5 rounded-blok border border-chegara bg-yuza p-5 shadow-yumshoq sm:p-6">
+        <h2 className="mb-3 text-lg font-bold">
+          Mahsulotlar ({mahsulotlar.length})
+        </h2>
+        <div className="grid gap-2.5">
           {mahsulotlar.map((m) => (
-            <div className="admin-satr" key={m.id}>
-              <span className="admin-satr-emoji">{m.rasm}</span>
-              <span className="admin-satr-nomi">
+            <div
+              className="flex items-center gap-3 rounded-karta border border-chegara bg-yuza p-3.5"
+              key={m.id}
+            >
+              <span className="text-2xl">{m.rasm}</span>
+              <span className="min-w-0 flex-1 font-semibold">
                 {m.nomi}
-                <small>{m.toifa} • {narxFormat(yakuniyNarx(m))} so‘m</small>
+                <small className="block text-xs font-medium text-xira">
+                  {m.toifa} • {narxFormat(yakuniyNarx(m))} so‘m
+                </small>
               </span>
-              <button type="button" className="savat-ochirish" onClick={() => onOchirMahsulot(m.id)} title="Mahsulotni o‘chirish">✕</button>
+              <button
+                type="button"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-tugma border border-chegara bg-fon text-sm font-bold text-xira transition hover:bg-red-50 hover:text-red-700"
+                onClick={() => onOchirMahsulot(m.id)}
+                title="Mahsulotni o‘chirish"
+                aria-label={`${m.nomi} ni o‘chirish`}
+              >
+                ✕
+              </button>
             </div>
           ))}
         </div>

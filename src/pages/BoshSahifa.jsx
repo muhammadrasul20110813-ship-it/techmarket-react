@@ -15,9 +15,9 @@ export default function BoshSahifa({ mahsulotlar, savat, onQosh }) {
 
       <Toifalar toifalar={toifalar} />
 
-      <section className="section">
-        <h2 className="section-title">Ommabop mahsulotlar</h2>
-        <div className="products-grid">
+      <section className="my-8">
+        <h2 className="mb-4 text-2xl font-bold">Ommabop mahsulotlar</h2>
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {ommabop.map((m) => (
             <Kartochka
               key={m.id}

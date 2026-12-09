@@ -86,7 +86,7 @@ export default function App() {
     <>
       <Header savatSoni={savat.length} />
 
-      <main className="container">
+      <main className="mx-auto w-full max-w-6xl px-4 sm:px-5">
         <Routes>
           <Route
             path="/"
