@@ -7,6 +7,7 @@ export default function Footer() {
       <div className="mx-auto w-full max-w-6xl px-4">
         <p>© 2026 TechMarket. Barcha huquqlar himoyalangan.</p>
         <p>Tel: +998 90 123 45 67 — Toshkent, O‘zbekiston</p>
+        <p className="mt-2 text-xs">Onlayn buyurtma 24/7 qabul qilinadi.</p>
       </div>
     </footer>
   );
