@@ -8,6 +8,7 @@ import MahsulotSahifa from "./pages/MahsulotSahifa";
 import SavatSahifa from "./pages/SavatSahifa";
 import Buyurtma from "./pages/Buyurtma";
 import AdminSahifa from "./pages/AdminSahifa";
+import Aloqa from "./pages/Aloqa";
 import Topilmadi from "./pages/Topilmadi";
 import boshlangichMahsulotlar from "./mahsulotlar.json";
 
@@ -134,6 +135,7 @@ export default function App() {
               />
             }
           />
+          <Route path="/aloqa" element={<Aloqa />} />
           <Route path="*" element={<Topilmadi />} />
         </Routes>
       </main>

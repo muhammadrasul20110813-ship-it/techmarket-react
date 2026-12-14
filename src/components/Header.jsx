@@ -29,6 +29,9 @@ export default function Header({ savatSoni = 0 }) {
           <NavLink to="/admin" className={navSinf}>
             Admin
           </NavLink>
+          <NavLink to="/aloqa" className={navSinf}>
+            Aloqa
+          </NavLink>
 
           <Link
             to="/savat"

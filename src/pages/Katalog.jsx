@@ -1,10 +1,12 @@
-﻿import { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
 import Filtr from "../components/Filtr";
 import Kartochka from "../components/Kartochka";
+import { yakuniyNarx } from "../utils";
 
 export default function Katalog({ mahsulotlar, savat, onQosh }) {
   const [qidiruv, setQidiruv] = useState("");
+  const [saralash, setSaralash] = useState("standart");
   const [searchParams, setSearchParams] = useSearchParams();
   const toifalar = useMemo(
     () => ["Hammasi", ...new Set(mahsulotlar.map((m) => m.toifa))],
@@ -13,11 +15,17 @@ export default function Katalog({ mahsulotlar, savat, onQosh }) {
   const urlToifa = searchParams.get("toifa") || "Hammasi";
   const toifa = toifalar.includes(urlToifa) ? urlToifa : "Hammasi";
 
-  const korinadigan = mahsulotlar.filter((m) => {
-    const toifaMos = toifa === "Hammasi" || m.toifa === toifa;
-    const qidiruvMos = m.nomi.toLowerCase().includes(qidiruv.trim().toLowerCase());
-    return toifaMos && qidiruvMos;
-  });
+  const korinadigan = mahsulotlar
+    .filter((m) => {
+      const toifaMos = toifa === "Hammasi" || m.toifa === toifa;
+      const qidiruvMos = m.nomi.toLowerCase().includes(qidiruv.trim().toLowerCase());
+      return toifaMos && qidiruvMos;
+    })
+    .sort((a, b) => {
+      if (saralash === "arzon") return yakuniyNarx(a) - yakuniyNarx(b);
+      if (saralash === "qimmat") return yakuniyNarx(b) - yakuniyNarx(a);
+      return 0;
+    });
 
   function toifaniTanlash(yangi) {
     if (yangi === "Hammasi") {
@@ -37,6 +45,8 @@ export default function Katalog({ mahsulotlar, savat, onQosh }) {
         toifa={toifa}
         setToifa={toifaniTanlash}
         toifalar={toifalar}
+        saralash={saralash}
+        setSaralash={setSaralash}
       />
 
       {korinadigan.length === 0 && (
