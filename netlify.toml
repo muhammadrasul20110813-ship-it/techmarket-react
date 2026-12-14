@@ -1,0 +1,9 @@
+﻿[build]
+  command = "npm run build"
+  publish = "dist"
+
+# SPA marshrutlar: /savat, /mahsulot/:id kabi yo'llarda F5 ishlashi uchun
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

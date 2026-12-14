@@ -1,96 +1,39 @@
-# TechMarket — to‘liq onlayn do‘kon (React)
+﻿# TechMarket — onlayn do‘kon (React)
 
-30–32-mavzularda yaratilgan TechMarket sayti bitta **Vite + React** loyihasiga birlashtirilgan. Saytda mahsulotlar katalogi, qidiruv, toifa filtri, savat va admin panel bor.
+TechMarket — Vite + React asosida yaratilgan o‘quv onlayn do‘kon loyihasi. Loyiha katalog, qidiruv, mahsulot sahifasi, savat va buyurtma formasini o‘z ichiga oladi.
 
-## Texnologiyalar
+## Jonli sayt
 
-- React 19, Vite 6
-- JavaScript (JSX), oddiy CSS
-- Ma’lumotlar: `localStorage` (savat va admin qo‘shgan mahsulotlar)
-
-## Sahifalar
-
-| Sahifa | Imkoniyatlari |
-|--------|---------------|
-| **Bosh sahifa** | Banner, toifalar, faqat `mashhur: true` mahsulotlar |
-| **Katalog** | Barcha mahsulotlar, qidiruv va toifa filtri birgalikda |
-| **Savat** | `× miqdor`, ✕ o‘chirish, jami summa, savatni tozalash |
-| **Admin** | Login, mahsulot qo‘shish, o‘chirish, JSON eksport |
-
-## Komponentlar
-
-| Komponent | Vazifasi |
-|-----------|----------|
-| `Header` | Navigatsiya va savatdagi mahsulotlar soni |
-| `Banner` | `sarlavha`, `matn`, `onXarid` propslari |
-| `Toifalar` | `toifalar` propsi; bosilganda katalogga filtr bilan o‘tadi |
-| `Filtr` | `qidiruv` va `toifa` state’lari bilan qidiruv hamda filtr tugmalari |
-| `Kartochka` | Mahsulot kartasi: narx, chegirma, brend, kafolat, ombor, belgilar |
-| `SavatSahifa` | Savatdagi mahsulotlarni guruhlab ko‘rsatadi |
-| `AdminSahifa` | Kirish, mahsulot qo‘shish/o‘chirish va eksport |
-| `Footer` | Sayt pastki qismi |
+- Sayt: https://muhammadrasul20110813-ship-it.github.io/online-dokon/react/
+- Repo: https://github.com/muhammadrasul20110813-ship-it/techmarket-react
 
 ## Imkoniyatlar
 
-- **Savat:** “Savatga” bosilganda son headerdа darhol yangilanadi.
-- **Saqlash:** savat va mahsulotlar `localStorage` da saqlanadi — sahifa yangilansa yo‘qolmaydi.
-- **Qidiruv:** mahsulot nomi bo‘yicha, katta-kichik harf farqisiz.
-- **Toifa filtri:** tanlangan tugma binafsha rangda; qidiruv bilan birga ishlaydi.
-- **Natija yo‘q:** “Hech narsa topilmadi” xabari chiqadi.
-- **Chegirma:** eski narx chizilgan holda, yangi narx alohida ko‘rsatiladi.
-- **Belgilar:** “Yangi” va “🔥 Mashhur”.
-- **Ombor:** `omborda: 0` bo‘lsa tugma o‘chiriladi (“Omborda yo‘q”).
-- **Admin:** mahsulot qo‘shish (rang, izoh, brend, kafolat, chegirma, ombor, yangi, mashhur), o‘chirish, JSON eksport.
+- Bosh sahifa: banner, toifalar, mashhur mahsulotlar.
+- Katalog: nom bo‘yicha qidiruv va toifa filtri.
+- Mahsulot sahifasi: `/mahsulot/:id` (rasm, narx, tavsif, “Savatga”).
+- Savat: miqdorni o‘zgartirish, o‘chirish, jami summa, `localStorage` saqlash.
+- Buyurtma: ism/telefon/manzil tekshiruvi (`+998` + 9 raqam), `console.log`, savatni tozalash.
+- Admin: demo kirish, mahsulot qo‘shish/o‘chirish, JSON eksport.
 
-## Admin kirish
+## Texnologiyalar
 
-- Login: `muhammadrasul20110813`
-- Parol: `admin123`
-
-> Diqqat: bu demo admin, ma’lumotlar faqat brauzerda saqlanadi. Haqiqiy himoya uchun backend va server autentifikatsiyasi kerak.
+- React 19, React Router 8
+- Vite 6
+- Tailwind CSS 4
+- JavaScript (JSX)
 
 ## Ishga tushirish
 
 ```bash
 npm install
-npm run dev
-```
-
-Brauzerda `http://localhost:5173` ni oching.
-
-## Build
-
-```bash
 npm run build
+npm run preview
 ```
 
-Natija `dist/` papkasida.
+`npm run dev` ni siz o‘zingiz ishga tushirasiz.
 
-## Tuzilma
+## Deploy
 
-```
-├── index.html
-├── package.json
-├── vite.config.js
-├── public/
-│   └── rasmlar/
-└── src/
-    ├── main.jsx
-    ├── App.jsx
-    ├── index.css
-    ├── mahsulotlar.json
-    ├── utils.js
-    └── components/
-        ├── Header.jsx
-        ├── Banner.jsx
-        ├── Toifalar.jsx
-        ├── Filtr.jsx
-        ├── Kartochka.jsx
-        ├── SavatSahifa.jsx
-        ├── AdminSahifa.jsx
-        └── Footer.jsx
-```
-
-## Muallif
-
-Ahmadaliyev Muhammadrasul
+- GitHub Pages uchun build: `npm run build -- --base=/online-dokon/react/`
+- Netlify sozlamasi: `netlify.toml` (`npm run build`, `publish = dist`, SPA redirect)
