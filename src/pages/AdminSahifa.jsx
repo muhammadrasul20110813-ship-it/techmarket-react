@@ -2,9 +2,21 @@ import { useState } from "react";
 import Tugma from "../components/Tugma";
 import { narxFormat, yakuniyNarx } from "../utils";
 
-const ADMIN_LOGIN = "muhammadrasul20110813";
-const ADMIN_PAROL = "admin123";
+// Login va parol ochiq matnda kodda ham, sahifada ham saqlanmaydi:
+// faqat tuz bilan xeshlangan (SHA-256) tekshiruv qiymati turadi.
+// Real productionda bu tekshiruv backend tomonidan bajarilishi kerak.
+const KIRISH_TUZI = "techmarket-admin-v1";
+const KIRISH_XESH =
+  "7dda23cae11531a49acaaba34aab5c4eefd4665d03fb1f142369a82107cea30b";
 const SESSION_KALITI = "techmarket-admin";
+
+async function kirishXeshi(login, parol) {
+  const baytlar = new TextEncoder().encode(`${KIRISH_TUZI}:${login}:${parol}`);
+  const xesh = await crypto.subtle.digest("SHA-256", baytlar);
+  return Array.from(new Uint8Array(xesh))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
 
 const BOSH_FORMA = {
   nomi: "",
@@ -55,12 +67,13 @@ export default function AdminSahifa({
   const [formaXato, setFormaXato] = useState("");
   const [xabar, setXabar] = useState("");
 
-  function kirish(e) {
+  async function kirish(e) {
     e.preventDefault();
-    if (login.trim() === ADMIN_LOGIN && parol === ADMIN_PAROL) {
+    if ((await kirishXeshi(login.trim(), parol)) === KIRISH_XESH) {
       localStorage.setItem(SESSION_KALITI, "1");
       setKirgan(true);
       setXato("");
+      setLogin("");
       setParol("");
     } else {
       setXato("Login yoki parol noto‘g‘ri.");
@@ -137,7 +150,7 @@ export default function AdminSahifa({
         <div className="max-w-xl rounded-blok border border-chegara bg-yuza p-5 shadow-yumshoq sm:p-6">
           <h1 className="mb-2 text-2xl font-bold">Admin kirish</h1>
           <p className="mb-4 text-sm text-xira">
-            Demo admin: login <b>{ADMIN_LOGIN}</b>, parol <b>{ADMIN_PAROL}</b>.
+            Admin panelga kirish uchun login va parolingizni kiriting.
           </p>
 
           <form className="grid gap-3" onSubmit={kirish}>
