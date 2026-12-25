@@ -3,7 +3,7 @@ from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from sqlmodel import Session, func, select
 
 from boshlangich import boshlangich_malumot_yukla
@@ -48,6 +48,14 @@ class YangiMahsulot(BaseModel):
     mashhur: bool = False
     toifa_id: int = Field(gt=0, description="Qaysi toifaga tegishli (toifa id)")
 
+    @field_validator("nomi")
+    @classmethod
+    def nomi_tekshir(cls, qiymat: str) -> str:
+        tozalangan = qiymat.strip()
+        if len(tozalangan) < 2:
+            raise ValueError("Mahsulot nomi kamida 2 ta bob belgidan iborat bo'lishi kerak")
+        return tozalangan
+
 
 class MahsulotYangilash(BaseModel):
     nomi: str | None = Field(default=None, min_length=2)
@@ -57,14 +65,40 @@ class MahsulotYangilash(BaseModel):
     mashhur: bool | None = None
     toifa_id: int | None = Field(default=None, gt=0)
 
+    @field_validator("nomi")
+    @classmethod
+    def nomi_tekshir(cls, qiymat: str | None) -> str | None:
+        if qiymat is None:
+            return None
+        tozalangan = qiymat.strip()
+        if len(tozalangan) < 2:
+            raise ValueError("Mahsulot nomi kamida 2 ta bob belgidan iborat bo'lishi kerak")
+        return tozalangan
+
 
 class YangiToifa(BaseModel):
     nomi: str = Field(min_length=2, description="Toifa nomi")
+
+    @field_validator("nomi")
+    @classmethod
+    def nomi_tekshir(cls, qiymat: str) -> str:
+        tozalangan = qiymat.strip()
+        if len(tozalangan) < 2:
+            raise ValueError("Toifa nomi kamida 2 ta bob belgidan iborat bo'lishi kerak")
+        return tozalangan
 
 
 class YangiMijoz(BaseModel):
     ism: str = Field(min_length=2, description="Mijoz ismi")
     telefon: str = Field(min_length=7, description="Telefon raqami")
+
+    @field_validator("ism", "telefon")
+    @classmethod
+    def matn_tekshir(cls, qiymat: str) -> str:
+        tozalangan = qiymat.strip()
+        if len(tozalangan) < 2:
+            raise ValueError("Kamida 2 ta bob belgi kerak")
+        return tozalangan
 
 
 class BuyurtmaQatoriKiritish(BaseModel):
@@ -118,7 +152,7 @@ def toifa_qosh(yangi: YangiToifa, session: SessionDep):
 def bitta_toifa(toifa_id: int, session: SessionDep):
     toifa = session.get(Toifa, toifa_id)
     if not toifa:
-        raise HTTPException(status_code=404, detail="Bunday toifa topilmadi")
+        raise HTTPException(status_code=404, detail="Toifa topilmadi")
     return toifa
 
 
@@ -126,7 +160,7 @@ def bitta_toifa(toifa_id: int, session: SessionDep):
 def toifa_mahsulotlari(toifa_id: int, session: SessionDep):
     toifa = session.get(Toifa, toifa_id)
     if not toifa:
-        raise HTTPException(status_code=404, detail="Bunday toifa topilmadi")
+        raise HTTPException(status_code=404, detail="Toifa topilmadi")
     return session.exec(
         select(Mahsulot).where(Mahsulot.toifa_id == toifa_id)
     ).all()
@@ -190,7 +224,7 @@ def mahsulot_yangilash(mahsulot_id: int, yangilanish: MahsulotYangilash, session
         raise HTTPException(status_code=404, detail="Bunday mahsulot bizda yo'q")
     malumot = yangilanish.model_dump(exclude_unset=True)
     if "toifa_id" in malumot and session.get(Toifa, malumot["toifa_id"]) is None:
-        raise HTTPException(status_code=404, detail="Bunday toifa topilmadi")
+        raise HTTPException(status_code=404, detail="Toifa topilmadi")
     for kalit, qiymat in malumot.items():
         setattr(mahsulot, kalit, qiymat)
     session.add(mahsulot)
@@ -242,24 +276,34 @@ def buyurtma_qosh(yangi: YangiBuyurtma, session: SessionDep):
     if not yangi.qatorlar:
         raise HTTPException(status_code=400, detail="Buyurtmada kamida 1 ta mahsulot bo'lsin")
 
-    buyurtma = Buyurtma(mijoz_id=yangi.mijoz_id, manzil=yangi.manzil)
-    session.add(buyurtma)
-    session.commit()
-    session.refresh(buyurtma)
-
+    # Avval barcha mahsulotlarni tekshiramiz: xato bo'lsa buyurtma ham yaratilmaydi.
+    mahsulotlar: dict[int, Mahsulot] = {}
     for q in yangi.qatorlar:
         mahsulot = session.get(Mahsulot, q.mahsulot_id)
         if mahsulot is None:
             raise HTTPException(status_code=404, detail=f"Mahsulot topilmadi: {q.mahsulot_id}")
-        qator = BuyurtmaQatori(
-            buyurtma_id=buyurtma.id,
-            mahsulot_id=mahsulot.id,
-            soni=q.soni,
-            narx=mahsulot.narx,  # sotilgan paytdagi narx
-        )
-        session.add(qator)
+        mahsulotlar[q.mahsulot_id] = mahsulot
 
-    session.commit()
+    buyurtma = Buyurtma(mijoz_id=yangi.mijoz_id, manzil=yangi.manzil)
+    session.add(buyurtma)
+    session.flush()  # id ni olish, hali commit qilmaymiz
+
+    for q in yangi.qatorlar:
+        session.add(
+            BuyurtmaQatori(
+                buyurtma_id=buyurtma.id,
+                mahsulot_id=q.mahsulot_id,
+                soni=q.soni,
+                narx=mahsulotlar[q.mahsulot_id].narx,  # sotilgan paytdagi narx
+            )
+        )
+
+    try:
+        session.commit()
+    except Exception:
+        session.rollback()
+        raise
+
     qatorlar = session.exec(
         select(BuyurtmaQatori).where(BuyurtmaQatori.buyurtma_id == buyurtma.id)
     ).all()

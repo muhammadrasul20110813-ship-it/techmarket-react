@@ -1,8 +1,11 @@
 ﻿import os
+from pathlib import Path
+
 from dotenv import load_dotenv
 from sqlmodel import Session, SQLModel, create_engine
 
-load_dotenv()
+# .env har doim backend/ yonidan o'qiladi (qaysi papkadan ishga tushirilmasin).
+load_dotenv(Path(__file__).with_name(".env"))
 
 DATABASE_URL = os.getenv("DATABASE_URL")
 if not DATABASE_URL:

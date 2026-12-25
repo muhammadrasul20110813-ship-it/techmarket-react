@@ -15,6 +15,15 @@ uvicorn main:app --reload
 
 Server: http://127.0.0.1:8000 · Hujjatlar (Swagger): http://127.0.0.1:8000/docs
 
+## Testlar
+
+```bash
+pip install -r requirements-dev.txt
+pytest -q
+```
+
+7 ta test 36–37-mavzu talablarini (modellar/FK, seed takrorlanmasligi, filtrlar, 404/422 validatsiyalar, buyurtma atomikligi) izolyatsiyalangan bazada tekshiradi.
+
 ## Asosiy endpointlar
 
 | Metod | Yo‘l | Vazifa |

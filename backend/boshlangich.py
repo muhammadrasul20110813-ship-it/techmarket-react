@@ -11,13 +11,15 @@ BOSHLANGICH_FAYL = Path(__file__).with_name("boshlangich.json")
 def boshlangich_malumot_yukla(engine):
     """Baza bo'sh bo'lsa, boshlangich toifa va mahsulotlarni yozadi.
 
-    Tekshiruv: bazada hech bo'lmaganda bitta mahsulot bormi? Bor bo'lsa,
-    hech narsa qilmaymiz — shuning uchun server qayta yonganda ma'lumot
-    takrorlanmaydi (toifa nomi unique ham himoya qiladi).
+    Tekshiruv: bazada hech bo'lmaganda bitta toifa yoki mahsulot bormi?
+    Bor bo'lsa, hech narsa qilmaymiz — shuning uchun server qayta yonganda
+    ma'lumot takrorlanmaydi (mahsulotlar o'chirilgan, toifalar qolgan holatda
+    ham unique toifa nomi xatosi chiqmaydi).
     """
     with Session(engine) as session:
-        mavjud = session.exec(select(Mahsulot.id)).first()
-        if mavjud is not None:
+        bor_toifa = session.exec(select(Toifa.id)).first()
+        bor_mahsulot = session.exec(select(Mahsulot.id)).first()
+        if bor_toifa is not None or bor_mahsulot is not None:
             return
 
         if not BOSHLANGICH_FAYL.exists():
